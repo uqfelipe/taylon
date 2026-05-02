@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Fetch Hook Test</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html, body { width: 300px; overflow: hidden; }
+        body {
+            font-family: 'Segoe UI', -apple-system, sans-serif;
+            background: #010204;
+            color: #d0f0d0;
+        }
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            text-align: center;
+        }
+        h1 { font-size: 16px; color: #ff9800; margin-bottom: 4px; }
+        .sub { font-size: 11px; color: rgba(255,152,0,0.5); margin-bottom: 14px; font-style: italic; }
+        .status-box {
+            background: rgba(255,152,0,0.06);
+            border: 1px solid rgba(255,152,0,0.2);
+            border-radius: 10px;
+            padding: 10px 14px;
+            width: 100%;
+            margin-bottom: 12px;
+        }
+        .status-row {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 3px 0; font-size: 12px;
+        }
+        .status-label { color: rgba(208,240,208,0.5); }
+        .status-value { font-weight: 600; }
+        .ok { color: #22c55e; }
+        .missing { color: #ef4444; }
+
+        /* Toggle */
+        .toggle-row {
+            display: flex; justify-content: space-between; align-items: center;
+            width: 100%; padding: 10px 14px;
+            background: rgba(255,152,0,0.06);
+            border: 1px solid rgba(255,152,0,0.2);
+            border-radius: 10px;
+            margin-bottom: 12px;
+        }
+        .toggle-label { font-size: 13px; font-weight: 600; color: #d0f0d0; }
+        .toggle-switch {
+            position: relative; width: 44px; height: 24px; cursor: pointer;
+        }
+        .toggle-switch input { opacity: 0; width: 0; height: 0; }
+        .toggle-slider {
+            position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background: #333; border-radius: 12px; transition: 0.3s;
+        }
+        .toggle-slider::before {
+            content: ''; position: absolute; height: 18px; width: 18px;
+            left: 3px; bottom: 3px; background: #888;
+            border-radius: 50%; transition: 0.3s;
+        }
+        .toggle-switch input:checked + .toggle-slider { background: rgba(255,152,0,0.3); }
+        .toggle-switch input:checked + .toggle-slider::before {
+            transform: translateX(20px); background: #ff9800;
+            box-shadow: 0 0 6px rgba(255,152,0,0.6);
+        }
+
+        .info {
+            font-size: 11px; color: rgba(208,240,208,0.35);
+            line-height: 1.5; max-width: 260px; margin-bottom: 10px;
+        }
+        .info strong { color: #ff9800; }
+        .badge {
+            display: inline-flex; align-items: center; gap: 6px;
+            background: rgba(255,152,0,0.08);
+            border: 1px solid rgba(255,152,0,0.25);
+            color: #ff9800; padding: 5px 14px;
+            border-radius: 20px; font-size: 11px; font-weight: 600;
+        }
+        .badge.off { border-color: rgba(100,100,100,0.3); color: #666; background: rgba(100,100,100,0.08); }
+        .dot {
+            width: 7px; height: 7px; background: #ff9800;
+            border-radius: 50%; box-shadow: 0 0 6px rgba(255,152,0,0.6);
+            animation: pulse 2s infinite;
+        }
+        .dot.off { background: #555; box-shadow: none; animation: none; }
+        @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.5} }
+        .counter {
+            margin-top: 8px; font-size: 10px; color: rgba(208,240,208,0.25);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Fetch Hook Test</h1>
+        <div class="sub">// modificação em trânsito</div>
+
+        <!-- Toggle -->
+        <div class="toggle-row">
+            <span class="toggle-label">Hook</span>
+            <label class="toggle-switch">
+                <input type="checkbox" id="hookToggle" checked>
+                <span class="toggle-slider"></span>
+            </label>
+        </div>
+
+        <div class="status-box">
+            <div class="status-row">
+                <span class="status-label">Token</span>
+                <span class="status-value" id="sAuth">...</span>
+            </div>
+            <div class="status-row">
+                <span class="status-label">Projeto</span>
+                <span class="status-value" id="sProject">...</span>
+            </div>
+            <div class="status-row">
+                <span class="status-label">Intercepts</span>
+                <span class="status-value ok" id="sCount">0</span>
+            </div>
+        </div>
+
+        <div class="info">
+            Use o <strong>Lovable normalmente</strong>. O hook modifica o payload em trânsito.
+        </div>
+
+        <div class="badge" id="badgeStatus"><span class="dot" id="badgeDot"></span><span id="badgeText">FETCH HOOK</span></div>
+        <div class="counter" id="counterText"></div>
+    </div>
+    <script src="popup.js"></script>
+</body>
+</html>

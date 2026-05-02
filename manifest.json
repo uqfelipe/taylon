@@ -1,0 +1,58 @@
+{
+    "manifest_version": 3,
+    "name": "Fetch Hook Test (Educational)",
+    "version": "2.3",
+    "description": "Educational — Fetch hook with side panel prompt",
+    "permissions": [
+        "webRequest",
+        "storage",
+        "sidePanel",
+        "tabs",
+        "scripting"
+    ],
+    "host_permissions": [
+        "*://*.lovable.dev/*",
+        "*://*.lovableproject.com/*",
+        "*://*.lovable.app/*"
+    ],
+    "background": {
+        "service_worker": "background.js"
+    },
+    "action": {
+        "default_title": "Fetch Hook Test",
+        "default_icon": {
+            "16": "icon.png",
+            "48": "icon.png",
+            "128": "icon.png"
+        }
+    },
+    "side_panel": {
+        "default_path": "sidepanel.html"
+    },
+    "icons": {
+        "16": "icon.png",
+        "48": "icon.png",
+        "128": "icon.png"
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "*://*.lovable.dev/*",
+                "*://*.lovableproject.com/*"
+            ],
+            "js": ["hook.js"],
+            "run_at": "document_start",
+            "all_frames": false,
+            "world": "MAIN"
+        },
+        {
+            "matches": [
+                "*://*.lovable.dev/*",
+                "*://*.lovableproject.com/*"
+            ],
+            "js": ["content.js"],
+            "run_at": "document_start",
+            "all_frames": false
+        }
+    ]
+}

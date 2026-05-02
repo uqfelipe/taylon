@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Fetch Hook — Side Panel</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: 'Segoe UI', -apple-system, sans-serif;
+    background: #010204;
+    color: #d0f0d0;
+    display: flex; flex-direction: column;
+    padding: 12px; gap: 10px;
+  }
+  h1 { font-size: 14px; color: #ff9800; }
+  .sub { font-size: 11px; color: rgba(255,152,0,0.5); font-style: italic; margin-bottom: 6px; }
+  .status-box {
+    background: rgba(255,152,0,0.06);
+    border: 1px solid rgba(255,152,0,0.2);
+    border-radius: 8px; padding: 8px 10px;
+  }
+  .status-row { display: flex; justify-content: space-between; font-size: 11px; padding: 2px 0; }
+  .status-label { color: rgba(208,240,208,0.5); }
+  .ok { color: #22c55e; } .missing { color: #ef4444; }
+  .toggle-row {
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(255,152,0,0.06);
+    border: 1px solid rgba(255,152,0,0.2);
+    border-radius: 8px; padding: 8px 10px;
+  }
+  .toggle-label { font-size: 12px; font-weight: 600; }
+  .toggle-switch { position: relative; width: 40px; height: 22px; }
+  .toggle-switch input { opacity: 0; width: 0; height: 0; }
+  .toggle-slider {
+    position: absolute; inset: 0; background: #333; border-radius: 12px; transition: .3s; cursor: pointer;
+  }
+  .toggle-slider::before {
+    content:''; position:absolute; height:16px; width:16px; left:3px; bottom:3px;
+    background:#888; border-radius:50%; transition:.3s;
+  }
+  .toggle-switch input:checked + .toggle-slider { background: rgba(255,152,0,0.3); }
+  .toggle-switch input:checked + .toggle-slider::before { transform: translateX(18px); background:#ff9800; }
+
+  .prompt-area { display:flex; flex-direction:column; gap:8px; flex:1; min-height: 200px; }
+  textarea#prompt {
+    flex: 1; min-height: 160px;
+    background: #08120a; color: #d0f0d0;
+    border: 1px solid rgba(255,152,0,0.3); border-radius: 8px;
+    padding: 10px; font-family: inherit; font-size: 13px; resize: vertical;
+    outline: none;
+  }
+  textarea#prompt:focus { border-color: #ff9800; }
+  .row { display: flex; gap: 6px; }
+  button {
+    flex: 1; padding: 10px; cursor: pointer;
+    background: #ff9800; color: #000; font-weight: 700;
+    border: none; border-radius: 8px; font-size: 13px;
+  }
+  button:disabled { opacity: .5; cursor: not-allowed; }
+  button.secondary { background: transparent; color: #ff9800; border: 1px solid rgba(255,152,0,0.4); }
+  #log {
+    font-size: 11px; color: rgba(208,240,208,0.55);
+    background: rgba(255,152,0,0.04); border: 1px dashed rgba(255,152,0,0.15);
+    border-radius: 6px; padding: 6px 8px; min-height: 28px;
+  }
+</style>
+</head>
+<body>
+  <h1>Fetch Hook</h1>
+  <div class="sub">// envie prompts direto pro Lovable</div>
+
+  <div class="toggle-row">
+    <span class="toggle-label">Hook ativo</span>
+    <label class="toggle-switch">
+      <input type="checkbox" id="hookToggle" checked>
+      <span class="toggle-slider"></span>
+    </label>
+  </div>
+
+  <div class="status-box">
+    <div class="status-row"><span class="status-label">Token</span><span id="sAuth">...</span></div>
+    <div class="status-row"><span class="status-label">Projeto</span><span id="sProject">...</span></div>
+    <div class="status-row"><span class="status-label">Intercepts</span><span id="sCount" class="ok">0</span></div>
+  </div>
+
+  <div class="prompt-area">
+    <textarea id="prompt" placeholder="Digite seu prompt aqui..."></textarea>
+    <div class="row">
+      <button id="sendBtn">Enviar</button>
+      <button id="clearBtn" class="secondary">Limpar</button>
+    </div>
+    <div id="log">Pronto.</div>
+  </div>
+
+<script src="sidepanel.js"></script>
+</body>
+</html>
